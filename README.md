@@ -24,4 +24,10 @@ Collection of AI Artifacts made with love at Softonix
 1. Setup Claude Code design system based on design documentation
 2. Create `/design-implementation` skill that will help you build correct UI based on your components / typography / tailwind classes / design system without need of exploration every time.
 
+### Generate test cases skill
+
+*The Problem.* Main topic of this skill is to turn the changes on your current branch into a ready-to-use manual QA plan. Run `/generate-test-cases` and it derives test cases from the branch diff (committed + uncommitted), cross-checks them against any PRD in `prd/`, and writes a self-contained HTML file to `prd/[branch-name]-test.html`. Each case covers happy path, edge cases, negative, and security scenarios, with steps, expected results, and pass/fail checkboxes whose state persists in `localStorage`.
+
+*Pairs with Playwright MCP to automate testing.* The generated test cases are written from a QA perspective with concrete steps and observable expected results — exactly the input an agent needs to drive a browser. Hand the HTML file to Claude alongside the [Playwright MCP](https://github.com/microsoft/playwright-mcp) server and it can execute each case end to end, then report back which ones passed or failed.
+
 
